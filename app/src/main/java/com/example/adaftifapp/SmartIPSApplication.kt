@@ -1,0 +1,20 @@
+package com.example.adaftifapp
+
+import android.app.Application
+import com.example.adaftifapp.BuildConfig
+import dagger.hilt.android.HiltAndroidApp
+import timber.log.Timber
+
+@HiltAndroidApp
+class SmartIPSApplication : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+        }
+
+        Timber.d("SmartIPS Learning Application Started")
+    }
+}

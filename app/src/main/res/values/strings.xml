@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">adaftifapp</string>
+    <string name="select_role">Pilih Peran</string>
+    <string name="student_avatar">Avatar Siswa</string>
+    <string name="student_name">Ahmad Siswa</string>
+    <string name="class_8a">Kelas 8A</string>
+    <string name="logout">Keluar</string>
+    <string name="learning_progress">🎯 Progress Belajar</string>
+    <string name="progress_complete">72% selesai</string>
+    <string name="last_score">Nilai terakhir: 86</string>
+    <string name="current_level">Tingkat: Sedang</string>
+    <string name="materi">Materi</string>
+    <string name="materi_title">📚 Materi</string>
+    <string name="materi_desc">Baca dan pelajari</string>
+    <string name="kuis">Kuis</string>
+    <string name="kuis_title">🧠 Kuis</string>
+    <string name="kuis_desc">Uji pengetahuan</string>
+    <string name="riwayat">Riwayat</string>
+    <string name="riwayat_title">📊 Riwayat</string>
+    <string name="riwayat_desc">Lihat nilai sebelumnya</string>
+    <string name="profil">Profil</string>
+    <string name="profil_title">👤 Profil</string>
+    <string name="profil_desc">Pengaturan akun</string>
+    <string name="latest_material">📖 Materi Terbaru</string>
+    <string name="nationalism_title">Nasionalisme Indonesia</string>
+    <string name="nationalism_desc">Pelajari Sumpah Pemuda, organisasi pergerakan nasional, dan semangat persatuan bangsa Indonesia.</string>
+    <string name="read_now">Baca Sekarang</string>
+    <string name="select_class">Pilih Kelas</string>
+</resources>

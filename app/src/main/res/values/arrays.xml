@@ -1,0 +1,17 @@
+<resources>
+    <string-array name="roles">
+        <item>Siswa</item>
+        <item>Guru</item>
+    </string-array>
+    <string-array name="classes">
+        <item>7A</item>
+        <item>7B</item>
+        <item>7C</item>
+        <item>8A</item>
+        <item>8B</item>
+        <item>8C</item>
+        <item>9A</item>
+        <item>9B</item>
+        <item>9C</item>
+    </string-array>
+</resources>

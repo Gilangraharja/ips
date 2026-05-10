@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- Warna Utama Aplikasi per Spesifikasi -->
+    <color name="merah_primer">#C62828</color>
+    <color name="merah_gelap">#8E0000</color>
+    <color name="putih">#FFFFFF</color>
+    <color name="abu_background">#F5F5F5</color>
+    <color name="teks_primer">#212121</color>
+    <color name="teks_sekunder">#757575</color>
+
+    <!-- Warna Tingkat Kesulitan -->
+    <color name="mudah_hijau">#4CAF50</color>
+    <color name="sedang_kuning">#FF9800</color>
+    <color name="sulit_merah">#F44336</color>
+
+    <!-- Lama -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="card_normal">#FFFFFFFF</color>

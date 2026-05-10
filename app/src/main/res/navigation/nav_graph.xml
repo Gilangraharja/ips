@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Auth -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.adaftifapp.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_dashboardGuruFragment"
+            app:destination="@id/dashboardGuruFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_dashboardSiswaFragment"
+            app:destination="@id/dashboardSiswaFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Guru Dashboard -->
+    <fragment
+        android:id="@+id/dashboardGuruFragment"
+        android:name="com.example.adaftifapp.ui.guru.dashboard.DashboardGuruFragment"
+        android:label="Dashboard Guru"
+        tools:layout="@layout/fragment_dashboard_guru">
+        <action
+            android:id="@+id/action_dashboardGuruFragment_to_daftarMateriGuruFragment"
+            app:destination="@id/daftarMateriGuruFragment" />
+        <action
+            android:id="@+id/action_dashboardGuruFragment_to_daftarSoalFragment"
+            app:destination="@id/daftarSoalFragment" />
+        <action
+            android:id="@+id/action_dashboardGuruFragment_to_daftarSiswaFragment"
+            app:destination="@id/daftarSiswaFragment" />
+        <action
+            android:id="@+id/action_dashboardGuruFragment_to_laporanNilaiFragment"
+            app:destination="@id/laporanNilaiFragment" />
+        <action
+            android:id="@+id/action_dashboardGuruFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/dashboardGuruFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Guru: Kelola Materi -->
+    <fragment
+        android:id="@+id/daftarMateriGuruFragment"
+        android:name="com.example.adaftifapp.ui.guru.materi.DaftarMateriGuruFragment"
+        android:label="Kelola Materi"
+        tools:layout="@layout/fragment_daftar_materi_guru">
+        <action
+            android:id="@+id/action_daftarMateriGuruFragment_to_tambahEditMateriFragment"
+            app:destination="@id/tambahEditMateriFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/tambahEditMateriFragment"
+        android:name="com.example.adaftifapp.ui.guru.materi.TambahEditMateriFragment"
+        android:label="Tambah/Edit Materi"
+        tools:layout="@layout/fragment_tambah_edit_materi">
+        <argument
+            android:name="materi_id"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+    <!-- Guru: Kelola Soal -->
+    <fragment
+        android:id="@+id/daftarSoalFragment"
+        android:name="com.example.adaftifapp.ui.guru.soal.DaftarSoalFragment"
+        android:label="Kelola Soal"
+        tools:layout="@layout/fragment_daftar_soal">
+        <action
+            android:id="@+id/action_daftarSoalFragment_to_tambahEditSoalFragment"
+            app:destination="@id/tambahEditSoalFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/tambahEditSoalFragment"
+        android:name="com.example.adaftifapp.ui.guru.soal.TambahEditSoalFragment"
+        android:label="Tambah/Edit Soal"
+        tools:layout="@layout/fragment_tambah_edit_soal">
+        <argument
+            android:name="soal_id"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+    <!-- Guru: Daftar Siswa -->
+    <fragment
+        android:id="@+id/daftarSiswaFragment"
+        android:name="com.example.adaftifapp.ui.guru.siswa.DaftarSiswaFragment"
+        android:label="Daftar Siswa"
+        tools:layout="@layout/fragment_daftar_siswa" />
+
+    <!-- Guru: Laporan -->
+    <fragment
+        android:id="@+id/laporanNilaiFragment"
+        android:name="com.example.adaftifapp.ui.guru.laporan.LaporanNilaiFragment"
+        android:label="Laporan Nilai"
+        tools:layout="@layout/fragment_laporan_nilai" />
+
+    <!-- Siswa Dashboard -->
+    <fragment
+        android:id="@+id/dashboardSiswaFragment"
+        android:name="com.example.adaftifapp.ui.siswa.dashboard.DashboardSiswaFragment"
+        android:label="Dashboard Siswa"
+        tools:layout="@layout/fragment_dashboard_siswa">
+        <action
+            android:id="@+id/action_dashboardSiswaFragment_to_daftarMateriSiswaFragment"
+            app:destination="@id/daftarMateriSiswaFragment" />
+        <action
+            android:id="@+id/action_dashboardSiswaFragment_to_riwayatNilaiFragment"
+            app:destination="@id/riwayatNilaiFragment" />
+        <action
+            android:id="@+id/action_dashboardSiswaFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/dashboardSiswaFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Siswa: Materi -->
+    <fragment
+        android:id="@+id/daftarMateriSiswaFragment"
+        android:name="com.example.adaftifapp.ui.siswa.materi.DaftarMateriSiswaFragment"
+        android:label="Daftar Materi"
+        tools:layout="@layout/fragment_daftar_materi_siswa">
+        <action
+            android:id="@+id/action_daftarMateriSiswaFragment_to_bacaMateriFragment"
+            app:destination="@id/bacaMateriFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bacaMateriFragment"
+        android:name="com.example.adaftifapp.ui.siswa.materi.BacaMateriFragment"
+        android:label="Baca Materi"
+        tools:layout="@layout/fragment_baca_materi">
+        <argument
+            android:name="materi_id"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_bacaMateriFragment_to_latihanSoalFragment"
+            app:destination="@id/latihanSoalFragment" />
+    </fragment>
+
+    <!-- Siswa: Latihan -->
+    <fragment
+        android:id="@+id/latihanSoalFragment"
+        android:name="com.example.adaftifapp.ui.siswa.latihan.LatihanSoalFragment"
+        android:label="Latihan Soal"
+        tools:layout="@layout/fragment_latihan_soal">
+        <argument
+            android:name="materi_id"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_latihanSoalFragment_to_hasilLatihanFragment"
+            app:destination="@id/hasilLatihanFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hasilLatihanFragment"
+        android:name="com.example.adaftifapp.ui.siswa.latihan.HasilLatihanFragment"
+        android:label="Hasil Latihan"
+        tools:layout="@layout/fragment_hasil_latihan" />
+
+    <!-- Siswa: Riwayat -->
+    <fragment
+        android:id="@+id/riwayatNilaiFragment"
+        android:name="com.example.adaftifapp.ui.siswa.riwayat.RiwayatNilaiFragment"
+        android:label="Riwayat Nilai"
+        tools:layout="@layout/fragment_riwayat_nilai" />
+
+</navigation>

@@ -1,7 +1,9 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt.android.plugin)
     id("org.jetbrains.kotlin.kapt")
     id("kotlin-parcelize")
@@ -14,18 +16,26 @@ android {
 
     defaultConfig {
         applicationId = "com.example.adaftifapp"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Supabase config from local.properties
+        val localProperties = rootProject.file("local.properties")
+        val properties = Properties()
+        if (localProperties.exists()) {
+            properties.load(localProperties.inputStream())
+        }
+        buildConfigField("String", "SUPABASE_URL", "\"${properties.getProperty("SUPABASE_URL", "")}\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${properties.getProperty("SUPABASE_ANON_KEY", "")}\"")
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -34,13 +44,8 @@ android {
     }
 
     buildFeatures {
-        compose = true
         viewBinding = true
         buildConfig = true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.15"
     }
 
     compileOptions {
@@ -48,6 +53,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    @Suppress("DEPRECATION")
     kotlinOptions {
         jvmTarget = "11"
     }
@@ -58,71 +64,65 @@ kapt {
 }
 
 dependencies {
-
-    implementation(platform(libs.androidx.compose.bom))
-
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.fragment.ktx)
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
-    implementation(libs.com.google.android.material)
-
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-
-    // Hilt
-    implementation(libs.hilt.android)
-    kapt("com.google.dagger:hilt-compiler:2.51.1")
-
-    implementation(libs.hilt.navigation.compose)
-
-    // Room
-    implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
-
-    kapt("androidx.room:room-compiler:2.6.1")
-
-    // Supabase
-    implementation(libs.supabase.client)
-    implementation(libs.supabase.auth)
+    // Supabase Kotlin SDK
+    implementation(platform(libs.supabase.bom))
     implementation(libs.supabase.postgrest)
+    implementation(libs.supabase.auth)
+    implementation(libs.supabase.storage)
     implementation(libs.supabase.realtime)
 
-    // Retrofit
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.gson)
+    // Ktor (HTTP engine for Supabase)
+    implementation(libs.ktor.client.android)
+    implementation(libs.ktor.client.core)
 
-    // OkHttp
-    implementation(libs.okhttp)
+    // Hilt (Dependency Injection)
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
+    implementation(libs.hilt.navigation.fragment)
 
-    // Coroutines
-    implementation(libs.kotlinx.coroutines.core)
+    // Navigation Component
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
+
+    // ViewModel + LiveData + Coroutines
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.core)
 
-    // Navigation
-    implementation(libs.compose.navigation)
+    // Core
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.fragment.ktx)
 
-    // Charts
+    // UI
+    implementation(libs.com.google.android.material)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.swiperefreshlayout)
+
+    // Coil (Image Loading)
+    implementation(libs.coil)
+
+    // MPAndroidChart
     implementation(libs.mpandroidchart)
+
+    // Gson
+    implementation(libs.gson)
+
+    // Shimmer
+    implementation(libs.shimmer)
+
+    // DataStore
+    implementation(libs.datastore.preferences)
 
     // Timber
     implementation(libs.timber)
 
     // Testing
     testImplementation(libs.junit)
-
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-
-    debugImplementation(libs.androidx.compose.ui.tooling)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    androidTestImplementation(libs.androidx.espresso.core)
 }

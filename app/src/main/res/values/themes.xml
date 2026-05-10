@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.Adaftifapp" parent="Theme.MaterialComponents.Light.NoActionBar" />
+    <style name="Theme.Adaftifapp" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/merah_primer</item>
+        <item name="colorPrimaryDark">@color/merah_gelap</item>
+        <item name="colorAccent">@color/merah_primer</item>
+        <item name="android:statusBarColor">@color/merah_gelap</item>
+        <item name="android:windowBackground">@color/abu_background</item>
+    </style>
 </resources>

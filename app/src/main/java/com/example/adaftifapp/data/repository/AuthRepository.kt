@@ -5,6 +5,8 @@ import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.gotrue.auth
 import io.github.jan.supabase.gotrue.providers.builtin.Email
 import io.github.jan.supabase.postgrest.from
+import java.text.SimpleDateFormat
+import java.util.*
 import javax.inject.Inject
 
 class AuthRepository @Inject constructor(
@@ -40,13 +42,18 @@ class AuthRepository @Inject constructor(
             }
             val userId = supabase.auth.currentUserOrNull()?.id
                 ?: throw Exception("Gagal membuat akun")
+            val now = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+            }.format(Date())
             supabase.from("profiles").insert(
                 mapOf(
                     "id" to userId,
                     "nama" to nama,
                     "username" to email.substringBefore("@"),
                     "role" to "siswa",
-                    "kelas" to kelas
+                    "kelas" to kelas,
+                    "created_at" to now,
+                    "updated_at" to now
                 )
             )
             Result.success(Unit)

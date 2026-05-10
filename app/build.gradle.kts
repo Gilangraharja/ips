@@ -29,8 +29,16 @@ android {
         if (localProperties.exists()) {
             properties.load(localProperties.inputStream())
         }
-        buildConfigField("String", "SUPABASE_URL", "\"${properties.getProperty("SUPABASE_URL", "")}\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${properties.getProperty("SUPABASE_ANON_KEY", "")}\"")
+        buildConfigField(
+            "String",
+            "SUPABASE_URL",
+            "\"${properties.getProperty("SUPABASE_URL", "https://pvjiqfrtyqyknuihgnbm.supabase.co")}\""
+        )
+        buildConfigField(
+            "String",
+            "SUPABASE_ANON_KEY",
+            "\"${properties.getProperty("SUPABASE_ANON_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2amlxZnJ0eXF5a251aWhnbmJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNjc0MzEsImV4cCI6MjA5Mzc0MzQzMX0.ZYxfuiGjbw8qnBQFteVp0L0UYc2m1KQIBObXgoWtv18")}\""
+        )
     }
 
     buildTypes {
